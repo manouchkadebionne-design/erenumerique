@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportage — Colocation Intergénérationnelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #F5F0E8; --dark: #1A1A18; --warm-mid: #6B5D4F;
+  --accent: #C8773A; --accent-light: #E8A96A;
+  --text-main: #2C2820; --text-muted: #7A6E64;
+  --divider: rgba(26,26,24,0.15); --card-bg: #FEFCF8;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--text-main); line-height: 1.75; font-size: 18px; }
+
+/* HERO */
+.hero { position:relative; height:100svh; min-height:600px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background:#2C2820; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.hero-bg img { width:100%; height:100%; object-fit:cover; opacity:0.72; }
+.hero-bg .placeholder-text { position:absolute; color:rgba(255,255,255,0.25); font-family:'DM Mono',monospace; font-size:13px; letter-spacing:0.08em; text-align:center; pointer-events:none; }
+.hero-label { position:absolute; top:2rem; left:2.5rem; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.65); }
+.hero-content { position:relative; z-index:2; padding:3rem 2.5rem 4rem; max-width:800px; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-light); margin-bottom:1rem; }
+.hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,6vw,4.2rem); font-weight:700; line-height:1.1; color:#FEFCF8; margin-bottom:1.25rem; }
+.hero-subtitle { font-size:clamp(1rem,2.2vw,1.2rem); font-weight:300; font-style:italic; color:rgba(255,255,255,0.78); max-width:560px; line-height:1.6; }
+.hero-scroll-cue { position:absolute; bottom:1.5rem; right:2.5rem; display:flex; flex-direction:column; align-items:center; gap:6px; color:rgba(255,255,255,0.45); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+.scroll-arrow { width:1px; height:48px; background:linear-gradient(to bottom,rgba(255,255,255,0.45),transparent); animation:scrollPulse 2.2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.15)} }
+
+/* STORY */
+.story { max-width:760px; margin:0 auto; padding:0 2rem; }
+
+/* SLIDE */
+.slide { padding:5rem 0; border-bottom:1px solid var(--divider); position:relative; }
+.slide:last-child { border-bottom:none; }
+
+/* REVEAL */
+.reveal-left { opacity:0; transform:translateX(-52px); transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-right { opacity:0; transform:translateX(52px); transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-up { opacity:0; transform:translateY(36px); transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1); }
+.reveal-left.visible, .reveal-right.visible, .reveal-up.visible { opacity:1; transform:none; }
+.reveal-children > * { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+.reveal-children.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+.reveal-children.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.12s; }
+.reveal-children.visible > *:nth-child(n+3) { opacity:1; transform:none; transition-delay:.22s; }
+
+/* SECTION LABEL */
+.section-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); margin-bottom:2rem; display:flex; align-items:center; gap:12px; }
+.section-label::after { content:''; flex:1; height:1px; background:var(--divider); }
+
+/* TEXT TYPES */
+.chapeau { font-size:1.25rem; font-weight:300; font-style:italic; color:var(--warm-mid); line-height:1.7; border-left:2.5px solid var(--accent); padding-left:1.5rem; margin:2rem 0; }
+.body-text { font-size:1.05rem; line-height:1.85; color:var(--text-main); margin-bottom:1.5rem; }
+.body-text p { margin-bottom:1.4em; }
+.body-text p:last-child { margin-bottom:0; }
+.intertitre { font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3vw,1.9rem); font-weight:700; line-height:1.25; color:var(--text-main); margin:1rem 0 0.5rem; }
+
+/* PULL QUOTE */
+.pull-quote { margin:3.5rem -1.5rem; padding:2.5rem 3rem; background:var(--dark); color:#FEFCF8; position:relative; }
+.pull-quote::before { content:'\201C'; font-family:'Playfair Display',serif; font-size:8rem; line-height:0; color:var(--accent); opacity:.5; position:absolute; top:3rem; left:1.8rem; }
+.pull-quote blockquote { font-family:'Playfair Display',serif; font-size:clamp(1.3rem,3vw,1.7rem); font-style:italic; font-weight:400; line-height:1.45; padding-left:2.5rem; margin-bottom:1rem; }
+.pull-quote cite { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--accent-light); padding-left:2.5rem; font-style:normal; }
+
+/* PHOTO */
+.photo-block { margin:2.5rem -2rem; position:relative; }
+.photo-block img { width:100%; display:block; max-height:620px; object-fit:cover; }
+.photo-placeholder { width:100%; height:420px; background:#D4CCB8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; cursor:pointer; position:relative; overflow:hidden; transition:background .2s; }
+.photo-placeholder:hover { background:#C8BFA8; }
+.photo-placeholder input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.photo-placeholder .ph-icon { width:48px; height:48px; border:2px solid var(--warm-mid); border-radius:50%; display:flex; align-items:center; justify-content:center; opacity:.5; }
+.photo-placeholder .ph-icon svg { width:22px; height:22px; }
+.photo-placeholder .ph-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--warm-mid); opacity:.7; }
+.photo-caption { font-family:'DM Mono',monospace; font-size:11px; color:var(--text-muted); letter-spacing:.05em; margin-top:.75rem; padding:0 2rem; }
+
+/* CHANGE PHOTO BUTTON */
+.photo-change-btn { position:absolute; bottom:0; left:0; right:0; background:rgba(26,26,24,0.78); color:#fff; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; padding:9px; text-align:center; opacity:0; transition:opacity .2s; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+.photo-block:hover .photo-change-btn, .photo-audio-inner:hover .photo-change-btn { opacity:1; }
+.photo-change-btn input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+
+/* PHOTO GRID */
+.photo-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:2.5rem -2rem; }
+.photo-grid .photo-block { margin:0; }
+.photo-grid .photo-placeholder { height:280px; }
+
+/* VIDEO */
+.video-block { margin:2.5rem calc(50% - 50vw); width:100vw; position:relative; }
+.video-placeholder { width:100%; aspect-ratio:16/9; background:#2C2820; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; cursor:pointer; position:relative; overflow:hidden; transition:background .2s; }
+.video-placeholder:hover { background:#3A342C; }
+.video-placeholder input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.video-placeholder .play-icon { width:60px; height:60px; border:2px solid rgba(255,255,255,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.video-placeholder .play-icon svg { width:24px; height:24px; fill:rgba(255,255,255,.5); margin-left:3px; }
+.video-placeholder .ph-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+video { width:100%; display:block; background:#000; max-height:100vh; object-fit:contain; }
+.video-wrapper { position:relative; width:100%; background:#000; line-height:0; }
+.video-end-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .9s ease; }
+.video-end-overlay.show { opacity:1; pointer-events:auto; }
+.video-end-card { background:rgba(255,255,255,0.93); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:3rem 3.5rem; max-width:min(620px,55%); }
+.video-end-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; }
+.video-end-text { font-family:'Source Serif 4',serif; font-size:clamp(1rem,1.8vw,1.25rem); font-weight:400; color:var(--text-main); line-height:1.7; outline:none; display:block; min-height:1.5em; }
+.video-end-text:empty::before { content:attr(data-placeholder); color:rgba(44,40,32,.3); pointer-events:none; }
+.video-end-replay { margin-top:1.5rem; display:inline-flex; align-items:center; gap:7px; background:transparent; border:1px solid var(--divider); color:var(--text-muted); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; padding:6px 14px; border-radius:2px; cursor:pointer; transition:border-color .2s,color .2s; }
+.video-end-replay:hover { border-color:var(--accent); color:var(--accent); }
+.video-caption { font-family:'DM Mono',monospace; font-size:11px; color:var(--text-muted); letter-spacing:.05em; margin-top:.75rem; max-width:760px; margin-left:auto; margin-right:auto; padding:0 2rem; }
+
+/* AUDIO */
+.audio-block { margin:2.5rem 0; background:var(--card-bg); border:1px solid var(--divider); border-radius:4px; padding:1.5rem 1.75rem; }
+.audio-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:.75rem; }
+.audio-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-style:italic; color:var(--text-main); margin-bottom:1rem; }
+.audio-upload-area { border:1.5px dashed var(--divider); border-radius:4px; padding:1.25rem; text-align:center; cursor:pointer; position:relative; transition:border-color .2s,background .2s; }
+.audio-upload-area:hover { border-color:var(--accent); background:rgba(200,119,58,.04); }
+.audio-upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.audio-upload-area .ph-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); }
+audio { width:100%; margin-top:.75rem; accent-color:var(--accent); }
+
+/* PHOTO + AUDIO */
+.photo-audio-block { margin:2.5rem -2rem; }
+.photo-audio-inner { position:relative; }
+.photo-audio-inner img { width:100%; display:block; max-height:520px; object-fit:cover; }
+.photo-audio-inner .photo-placeholder { height:420px; }
+.photo-audio-overlay { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top,rgba(26,26,24,.85),transparent); padding:2rem 2rem 1.25rem; }
+.photo-audio-overlay audio { accent-color:var(--accent-light); width:100%; }
+.photo-audio-caption { font-family:'DM Mono',monospace; font-size:11px; color:var(--text-muted); letter-spacing:.05em; margin-top:.75rem; padding:0 2rem; }
+
+/* EDITABLE */
+.editable { outline:none; cursor:text; transition:background .15s; border-radius:2px; }
+.editable:focus { background:rgba(200,119,58,.05); }
+.editable:empty::before { content:attr(data-placeholder); color:rgba(106,95,88,.45); font-style:italic; pointer-events:none; }
+
+/* PERSONS BAND */
+.persons-band { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:2.5rem -2rem; border-top:1px solid var(--divider); border-bottom:1px solid var(--divider); }
+.person-card { padding:2rem 2.5rem; }
+.person-card:first-child { border-right:1px solid var(--divider); }
+.person-card-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; }
+.person-card-name { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; margin-bottom:.5rem; }
+.person-card-info { font-size:.95rem; font-style:italic; color:var(--text-muted); }
+
+/* TWO-COL */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin:2rem 0; align-items:start; }
+
+/* DATELINE */
+.dateline { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:3rem; display:flex; align-items:center; gap:14px; }
+.dateline::before { content:''; width:24px; height:1px; background:var(--accent); flex-shrink:0; }
+
+/* CREDITS */
+.credits { padding:5rem 0; text-align:center; border-top:1px solid var(--divider); }
+.credits-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-style:italic; color:var(--text-muted); margin-bottom:1rem; }
+.credits-info { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; color:var(--text-muted); line-height:2; }
+
+/* DELETE BUTTON */
+.slide-delete { position:absolute; top:1.25rem; right:0; display:flex; align-items:center; gap:5px; background:transparent; border:1px solid transparent; color:var(--text-muted); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; padding:5px 10px; border-radius:2px; cursor:pointer; opacity:0; transition:opacity .18s,border-color .18s,color .18s,background .18s; pointer-events:none; }
+.slide:hover .slide-delete { opacity:1; pointer-events:auto; }
+.slide-delete:hover { border-color:#c0392b; color:#c0392b; background:rgba(192,57,43,.06); }
+.slide-delete svg { width:11px; height:11px; flex-shrink:0; }
+.slide-delete.confirming { opacity:1; pointer-events:auto; border-color:#c0392b; color:#c0392b; background:rgba(192,57,43,.08); }
+.slide.removing { overflow:hidden; transition:max-height .4s ease,opacity .35s ease,padding .4s ease; }
+.slide.removing.gone { max-height:0!important; opacity:0; padding-top:0; padding-bottom:0; }
+
+/* TOOLBAR */
+.toolbar { position:fixed; bottom:2rem; right:2rem; display:flex; flex-direction:column; gap:10px; z-index:200; align-items:flex-end; }
+.toolbar-group { display:flex; gap:8px; align-items:center; }
+.tb-btn { background:var(--dark); color:#FEFCF8; border:none; border-radius:3px; padding:8px 16px; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; display:flex; align-items:center; gap:6px; transition:background .15s,transform .1s; white-space:nowrap; }
+.tb-btn:hover { background:#333; }
+.tb-btn:active { transform:scale(.97); }
+.tb-btn.add-btn { background:var(--accent); color:#fff; }
+.tb-btn.add-btn:hover { background:#b56830; }
+.tb-btn.trash-btn { background:#7A6E64; color:#fff; position:relative; }
+.tb-btn.trash-btn:hover { background:#5a4f46; }
+.trash-count { position:absolute; top:-6px; right:-6px; background:#c0392b; color:#fff; font-size:9px; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; letter-spacing:0; opacity:0; transition:opacity .2s; }
+.trash-count.show { opacity:1; }
+.add-menu { display:none; flex-direction:column; gap:6px; align-items:flex-end; background:var(--dark); padding:12px 14px; border-radius:4px; margin-bottom:2px; }
+.add-menu.open { display:flex; }
+.add-menu .menu-item { background:transparent; color:rgba(255,255,255,.8); border:none; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; padding:5px 8px; border-radius:2px; text-align:right; width:100%; transition:background .15s; }
+.add-menu .menu-item:hover { background:rgba(255,255,255,.08); color:#fff; }
+
+/* CORBEILLE PANEL */
+.trash-panel { position:fixed; top:0; right:-380px; width:360px; height:100%; background:#1A1A18; color:#FEFCF8; z-index:300; transition:right .35s cubic-bezier(.22,1,.36,1); display:flex; flex-direction:column; box-shadow:-4px 0 24px rgba(0,0,0,.3); }
+.trash-panel.open { right:0; }
+.trash-panel-header { padding:1.5rem 1.75rem; border-bottom:1px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.trash-panel-title { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.trash-close { background:transparent; border:none; cursor:pointer; color:rgba(255,255,255,.4); font-size:18px; line-height:1; padding:2px; }
+.trash-close:hover { color:#fff; }
+.trash-list { flex:1; overflow-y:auto; padding:1rem 0; }
+.trash-empty { padding:2.5rem 1.75rem; text-align:center; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.2); }
+.trash-item { padding:1rem 1.75rem; border-bottom:1px solid rgba(255,255,255,.06); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.trash-item-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:3px; }
+.trash-item-preview { font-family:'Source Serif 4',serif; font-size:13px; font-style:italic; color:rgba(255,255,255,.6); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+.trash-restore { background:transparent; border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.6); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; padding:5px 10px; border-radius:2px; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:border-color .15s,color .15s; }
+.trash-restore:hover { border-color:var(--accent-light); color:var(--accent-light); }
+
+/* IMPORT PANEL */
+.import-panel { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(26,26,24,.85); z-index:400; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .25s; }
+.import-panel.open { opacity:1; pointer-events:auto; }
+.import-box { background:var(--cream); width:min(640px,90vw); border-radius:4px; padding:2.5rem; display:flex; flex-direction:column; gap:1.25rem; transform:translateY(20px); transition:transform .25s; }
+.import-panel.open .import-box { transform:none; }
+.import-title { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; }
+.import-desc { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.07em; color:var(--text-muted); line-height:1.9; }
+.import-desc strong { color:var(--accent); }
+.import-textarea { width:100%; height:220px; border:1.5px solid var(--divider); border-radius:3px; background:#fff; padding:1rem; font-family:'Source Serif 4',serif; font-size:15px; color:var(--text-main); resize:vertical; outline:none; line-height:1.6; transition:border-color .2s; }
+.import-textarea:focus { border-color:var(--accent); }
+.import-actions { display:flex; gap:10px; justify-content:flex-end; }
+.import-cancel { background:transparent; border:1px solid var(--divider); color:var(--text-muted); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:8px 18px; border-radius:2px; cursor:pointer; }
+.import-go { background:var(--accent); color:#fff; border:none; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:8px 18px; border-radius:2px; cursor:pointer; transition:background .15s; }
+.import-go:hover { background:#b56830; }
+
+/* EDIT HINT */
+.edit-hint { position:fixed; top:1rem; left:50%; transform:translateX(-50%); background:var(--dark); color:rgba(255,255,255,.7); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:6px 14px; border-radius:2px; z-index:200; pointer-events:none; opacity:0; transition:opacity .3s; }
+.edit-hint.show { opacity:1; }
+
+/* RESPONSIVE */
+@media (max-width:640px) {
+  .story { padding:0 1.25rem; }
+  .persons-band { grid-template-columns:1fr; }
+  .person-card:first-child { border-right:none; border-bottom:1px solid var(--divider); }
+  .two-col { grid-template-columns:1fr; gap:2rem; }
+  .pull-quote { margin:2.5rem -1.25rem; padding:2rem 1.75rem; }
+  .photo-block { margin:2rem -1.25rem; }
+  .trash-panel { width:100%; right:-100%; }
+  .video-end-card { max-width:85%; padding:2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg">
+    <span class="placeholder-text">↑ Cliquez pour ajouter la photo de couverture</span>
+    <input type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:3;" onchange="loadHeroImage(this)">
+  </div>
+  <div class="hero-label">Atelier Journalistique — Portrait</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow editable" contenteditable="true" data-placeholder="Catégorie · Lieu · Année">Logement · Portrait · 2025</div>
+    <h1 class="hero-title editable" contenteditable="true" data-placeholder="Le titre de votre reportage ici">Titre du reportage</h1>
+    <p class="hero-subtitle editable" contenteditable="true" data-placeholder="Sous-titre ou accroche">Sous-titre ou accroche du reportage</p>
+  </div>
+  <div class="hero-scroll-cue"><span>Défiler</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- STORY -->
+<main class="story" id="storyBody">
+
+  <div class="slide reveal-up" id="slide-intro">
+    <div class="dateline editable" contenteditable="true" data-placeholder="Ville, Mois Année — Par Prénom Nom">Ville, Mois 2025 — Par Votre Nom</div>
+    <div class="persons-band reveal-children">
+      <div class="person-card">
+        <div class="person-card-label">Personne 1</div>
+        <div class="person-card-name editable" contenteditable="true" data-placeholder="Prénom Nom">Prénom Nom</div>
+        <div class="person-card-info editable" contenteditable="true" data-placeholder="Âge, profession">Âge, profession</div>
+      </div>
+      <div class="person-card">
+        <div class="person-card-label">Personne 2</div>
+        <div class="person-card-name editable" contenteditable="true" data-placeholder="Prénom Nom">Prénom Nom</div>
+        <div class="person-card-info editable" contenteditable="true" data-placeholder="Âge, profession">Âge, profession</div>
+      </div>
+    </div>
+    <div class="chapeau editable" contenteditable="true" data-placeholder="Le chapeau : une ou deux phrases qui résument le cœur du sujet.">Le chapeau de votre article.</div>
+  </div>
+
+  <div class="slide reveal-left" id="slide-texte1">
+    <div class="section-label">Texte</div>
+    <div class="body-text editable" contenteditable="true" data-placeholder="Votre texte ici…"><p>Votre premier paragraphe.</p><p>Deuxième paragraphe.</p></div>
+  </div>
+
+  <div class="slide reveal-right" id="slide-photo1">
+    <div class="section-label">Photo</div>
+    <div class="photo-block">
+      <div class="photo-placeholder" id="photoHolder1" onclick="triggerFileInput(this)">
+        <input type="file" accept="image/*" onchange="loadImage(this,'photoHolder1')">
+        <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <div class="ph-label">Cliquer pour ajouter une photo</div>
+      </div>
+    </div>
+    <div class="photo-caption editable" contenteditable="true" data-placeholder="Légende — Crédit">Légende — Crédit</div>
+  </div>
+
+  <div class="slide reveal-left" id="slide-citation1">
+    <div class="section-label">Citation</div>
+    <div class="pull-quote">
+      <blockquote class="editable" contenteditable="true" data-placeholder="La citation forte de votre sujet.">Votre citation forte ici.</blockquote>
+      <cite class="editable" contenteditable="true" data-placeholder="— Prénom Nom, contexte">— Prénom Nom, contexte</cite>
+    </div>
+  </div>
+
+  <div class="slide reveal-right" id="slide-texte2">
+    <div class="section-label">Texte</div>
+    <div class="body-text editable" contenteditable="true" data-placeholder="Continuez votre récit…"><p>Continuez le récit.</p></div>
+  </div>
+
+  <div class="slide reveal-left" id="slide-video1">
+    <div class="section-label">Vidéo</div>
+    <div class="video-block">
+      <div class="video-placeholder" id="videoHolder1" onclick="triggerFileInput(this)">
+        <input type="file" accept="video/*" onchange="loadVideo(this,'videoHolder1')">
+        <div class="play-icon"><svg viewBox="0 0 24 24"><path d="M8 5l13 7-13 7V5z"/></svg></div>
+        <div class="ph-label">Cliquer pour ajouter une vidéo</div>
+      </div>
+    </div>
+    <div class="video-caption editable" contenteditable="true" data-placeholder="Légende vidéo — Crédit">Légende vidéo — Crédit</div>
+  </div>
+
+  <div class="slide reveal-right" id="slide-audio1">
+    <div class="section-label">Audio</div>
+    <div class="audio-block">
+      <div class="audio-label">Écouter</div>
+      <div class="audio-title editable" contenteditable="true" data-placeholder="Titre de l'extrait audio">Titre de l'extrait audio</div>
+      <div class="audio-upload-area" id="audioHolder1" onclick="triggerFileInput(this)">
+        <input type="file" accept="audio/*" onchange="loadAudio(this,'audioHolder1')">
+        <div class="ph-label">Cliquer pour ajouter un fichier audio</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide reveal-left" id="slide-texte3">
+    <div class="section-label">Texte</div>
+    <div class="body-text editable" contenteditable="true" data-placeholder="Suite du récit…"><p>Suite du récit.</p></div>
+  </div>
+
+  <div class="credits reveal-up">
+    <div class="credits-title">À propos de ce reportage</div>
+    <div class="credits-info editable" contenteditable="true" data-placeholder="Journaliste(s) · École ou média · Année">Journaliste(s) — École ou Média — Année</div>
+  </div>
+
+</main>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="add-menu" id="addMenu">
+    <button class="menu-item" onclick="addSlide('texte')">＋ Bloc texte</button>
+    <button class="menu-item" onclick="addSlide('intertitre')">＋ Intertitre</button>
+    <button class="menu-item" onclick="addSlide('photo')">＋ Photo</button>
+    <button class="menu-item" onclick="addSlide('photo-audio')">＋ Photo + Audio</button>
+    <button class="menu-item" onclick="addSlide('grille-photos')">＋ Grille de photos</button>
+    <button class="menu-item" onclick="addSlide('video')">＋ Vidéo</button>
+    <button class="menu-item" onclick="addSlide('audio')">＋ Audio</button>
+    <button class="menu-item" onclick="addSlide('citation')">＋ Citation</button>
+    <button class="menu-item" onclick="addSlide('deux-colonnes')">＋ Deux colonnes</button>
+    <button class="menu-item" onclick="openImport()">＋ Importer texte balisé</button>
+  </div>
+  <div class="toolbar-group">
+    <button class="tb-btn trash-btn" onclick="toggleTrash()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/></svg>
+      Corbeille
+      <span class="trash-count" id="trashCount">0</span>
+    </button>
+    <button class="tb-btn add-btn" onclick="toggleMenu()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Ajouter un bloc
+    </button>
+  </div>
+</div>
+
+<!-- CORBEILLE -->
+<div class="trash-panel" id="trashPanel">
+  <div class="trash-panel-header">
+    <span class="trash-panel-title">Corbeille</span>
+    <button class="trash-close" onclick="toggleTrash()">✕</button>
+  </div>
+  <div class="trash-list" id="trashList">
+    <div class="trash-empty">Aucun bloc supprimé</div>
+  </div>
+</div>
+
+<!-- IMPORT -->
+<div class="import-panel" id="importPanel">
+  <div class="import-box">
+    <div class="import-title">Importer du texte balisé</div>
+    <div class="import-desc">
+      Collez votre texte avec une balise par ligne :<br><br>
+      <strong>titre:</strong> Mon titre &nbsp;·&nbsp; <strong>sous-titre:</strong> Mon sous-titre<br>
+      <strong>intertitre:</strong> Mon intertitre &nbsp;·&nbsp; <strong>texte:</strong> Un paragraphe<br>
+      <strong>citation:</strong> La citation | Auteur<br>
+      <strong>photo:</strong> &nbsp;·&nbsp; <strong>video:</strong> &nbsp;·&nbsp; <strong>audio:</strong> Titre de l'extrait<br>
+      <strong>photo-audio:</strong> (photo avec audio attaché)
+    </div>
+    <textarea class="import-textarea" id="importTextarea" placeholder="titre: Sous le même toit&#10;sous-titre: À Montréal, une étudiante et une retraitée partagent bien plus qu'un appartement&#10;texte: Premier paragraphe de votre récit...&#10;intertitre: Un matin ordinaire&#10;photo:&#10;texte: Suite du récit...&#10;citation: La vie ensemble, ça s'apprend | Marie, 72 ans&#10;video:"></textarea>
+    <div class="import-actions">
+      <button class="import-cancel" onclick="closeImport()">Annuler</button>
+      <button class="import-go" onclick="runImport()">Générer les blocs</button>
+    </div>
+  </div>
+</div>
+
+<div class="edit-hint" id="editHint">Cliquez sur n'importe quel texte pour le modifier</div>
+
+<script>
+let slideCount = 0, mediaCount = 0, revealIndex = 0;
+const trashBin = [];
+
+function triggerFileInput(el) { el.querySelector('input[type="file"]')?.click(); }
+
+function nextRevealClass() { return (++revealIndex % 2 === 0) ? 'reveal-right' : 'reveal-left'; }
+
+// HERO
+function loadHeroImage(input) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const bg = document.getElementById('heroBg');
+  bg.querySelector('.placeholder-text')?.remove();
+  input.style.display = 'none';
+  let img = bg.querySelector('img');
+  if (!img) { img = document.createElement('img'); bg.prepend(img); }
+  img.src = url;
+}
+
+// LOAD IMAGE
+function loadImage(input, holderId) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const holder = document.getElementById(holderId);
+  if (!holder) return;
+  const block = holder.closest('.photo-block');
+  const img = document.createElement('img');
+  img.src = url; img.alt = 'Photo';
+  holder.replaceWith(img);
+  if (block) addChangePhotoBtn(block, holderId);
+}
+
+function addChangePhotoBtn(block, holderId) {
+  if (block.querySelector('.photo-change-btn')) return;
+  const btn = document.createElement('div');
+  btn.className = 'photo-change-btn';
+  btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Changer la photo<input type="file" accept="image/*" onchange="replacePhoto(this)">`;
+  block.appendChild(btn);
+}
+
+function replacePhoto(input) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const img = input.closest('.photo-block')?.querySelector('img') || input.closest('.photo-audio-inner')?.querySelector('img');
+  if (img) img.src = url;
+}
+
+// LOAD VIDEO
+function loadVideo(input, holderId) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const holder = document.getElementById(holderId);
+  if (!holder) return;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'video-wrapper';
+  const video = document.createElement('video');
+  video.src = url; video.controls = true;
+  registerVideoAutoplay(video);
+  const overlay = document.createElement('div');
+  overlay.className = 'video-end-overlay';
+  overlay.innerHTML = `<div class="video-end-card">
+    <div class="video-end-label">Suite du récit</div>
+    <div class="video-end-text editable" contenteditable="true" data-placeholder="Votre texte de transition ici…"></div>
+    <button class="video-end-replay" onclick="replayVideo(this)">
+      <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M6 1a5 5 0 1 0 4.33 2.5L9 4.5A3.5 3.5 0 1 1 6 2.5V1z"/><path d="M6 0l2.5 2.5L6 5V0z"/></svg> Revoir
+    </button></div>`;
+  video.addEventListener('ended', () => overlay.classList.add('show'));
+  video.addEventListener('play', () => overlay.classList.remove('show'));
+  wrapper.appendChild(video); wrapper.appendChild(overlay);
+  holder.replaceWith(wrapper);
+}
+
+function replayVideo(btn) {
+  const v = btn.closest('.video-wrapper').querySelector('video');
+  if (v) { v.currentTime = 0; v.play(); }
+}
+
+// LOAD AUDIO
+function loadAudio(input, holderId) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const holder = document.getElementById(holderId);
+  if (!holder) return;
+  const audio = document.createElement('audio');
+  audio.src = url; audio.controls = true;
+  holder.replaceWith(audio);
+}
+
+// LOAD PHOTO-AUDIO
+function loadPhotoAudio(input, holderId) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const holder = document.getElementById(holderId);
+  if (!holder) return;
+  const inner = holder.closest('.photo-audio-inner');
+  const img = document.createElement('img');
+  img.src = url; img.alt = 'Photo';
+  holder.replaceWith(img);
+  if (inner) {
+    const btn = document.createElement('div');
+    btn.className = 'photo-change-btn';
+    btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Changer la photo<input type="file" accept="image/*" onchange="replacePhoto(this)">`;
+    inner.appendChild(btn);
+  }
+}
+
+function loadPhotoAudioFile(input, holderId) {
+  if (!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const holder = document.getElementById(holderId);
+  if (!holder) return;
+  const audio = document.createElement('audio');
+  audio.src = url; audio.controls = true;
+  registerPhotoAudioAutoplay(audio);
+  holder.replaceWith(audio);
+}
+
+// VIDEO AUTOPLAY
+const videoObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.play().catch(()=>{}); else e.target.pause(); });
+}, { threshold: 0.5 });
+
+function registerVideoAutoplay(video) { video.muted = true; videoObserver.observe(video); }
+
+// PHOTO-AUDIO AUTOPLAY
+const photoAudioObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.play().catch(()=>{}); else e.target.pause(); });
+}, { threshold: 0.6 });
+
+function registerPhotoAudioAutoplay(audio) { photoAudioObserver.observe(audio); }
+
+// REVEAL
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+function observeAll() {
+  document.querySelectorAll('.reveal-left,.reveal-right,.reveal-up,.reveal-children').forEach(el => {
+    if (!el.classList.contains('visible')) revealObserver.observe(el);
+  });
+}
+observeAll();
+
+// MENU
+let menuOpen = false;
+function toggleMenu() { menuOpen = !menuOpen; document.getElementById('addMenu').classList.toggle('open', menuOpen); }
+document.addEventListener('click', e => { if (menuOpen && !e.target.closest('.toolbar')) { menuOpen = false; document.getElementById('addMenu').classList.remove('open'); } });
+
+// BUILD SLIDE HTML
+function buildSlideHTML(type, mid) {
+  const m2 = mid + 'b';
+  const photoIcon = `<div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></div>`;
+
+  if (type==='texte') return `<div class="section-label">Texte</div><div class="body-text editable" contenteditable="true" data-placeholder="Votre texte ici…"><p>Votre texte ici.</p></div>`;
+  if (type==='intertitre') return `<div class="section-label">Intertitre</div><div class="intertitre editable" contenteditable="true" data-placeholder="Votre intertitre">Votre intertitre</div>`;
+  if (type==='photo') return `<div class="section-label">Photo</div><div class="photo-block"><div class="photo-placeholder" id="${mid}" onclick="triggerFileInput(this)"><input type="file" accept="image/*" onchange="loadImage(this,'${mid}')">${photoIcon}<div class="ph-label">Cliquer pour ajouter une photo</div></div></div><div class="photo-caption editable" contenteditable="true" data-placeholder="Légende — Crédit">Légende — Crédit</div>`;
+  if (type==='photo-audio') return `<div class="section-label">Photo + Audio</div><div class="photo-audio-block"><div class="photo-audio-inner"><div class="photo-placeholder" id="${mid}" onclick="triggerFileInput(this)"><input type="file" accept="image/*" onchange="loadPhotoAudio(this,'${mid}')">${photoIcon}<div class="ph-label">Cliquer pour ajouter une photo</div></div><div class="photo-audio-overlay"><div class="audio-upload-area" id="${m2}" onclick="triggerFileInput(this)"><input type="file" accept="audio/*" onchange="loadPhotoAudioFile(this,'${m2}')"><div class="ph-label" style="color:rgba(255,255,255,0.55)">Cliquer pour ajouter l'audio</div></div></div></div></div><div class="photo-audio-caption editable" contenteditable="true" data-placeholder="Légende — Crédit">Légende — Crédit</div>`;
+  if (type==='grille-photos') { const ids=[mid+'a',mid+'b',mid+'c',mid+'d']; return `<div class="section-label">Grille de photos</div><div class="photo-grid">${ids.map(m=>`<div class="photo-block"><div class="photo-placeholder" id="${m}" onclick="triggerFileInput(this)"><input type="file" accept="image/*" onchange="loadImage(this,'${m}')">${photoIcon}<div class="ph-label">Photo</div></div></div>`).join('')}</div><div class="photo-caption editable" contenteditable="true" data-placeholder="Légende — Crédit">Légende — Crédit</div>`; }
+  if (type==='video') return `<div class="section-label">Vidéo</div><div class="video-block"><div class="video-placeholder" id="${mid}" onclick="triggerFileInput(this)"><input type="file" accept="video/*" onchange="loadVideo(this,'${mid}')"><div class="play-icon"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,.5)"><path d="M8 5l13 7-13 7V5z"/></svg></div><div class="ph-label">Cliquer pour ajouter une vidéo</div></div></div><div class="video-caption editable" contenteditable="true" data-placeholder="Légende vidéo — Crédit">Légende — Crédit</div>`;
+  if (type==='audio') return `<div class="section-label">Audio</div><div class="audio-block"><div class="audio-label">Écouter</div><div class="audio-title editable" contenteditable="true" data-placeholder="Titre de l'extrait audio">Titre de l'extrait</div><div class="audio-upload-area" id="${mid}" onclick="triggerFileInput(this)"><input type="file" accept="audio/*" onchange="loadAudio(this,'${mid}')"><div class="ph-label">Cliquer pour ajouter un fichier audio</div></div></div>`;
+  if (type==='citation') return `<div class="section-label">Citation</div><div class="pull-quote"><blockquote class="editable" contenteditable="true" data-placeholder="Votre citation forte.">Votre citation forte.</blockquote><cite class="editable" contenteditable="true" data-placeholder="— Prénom Nom, contexte">— Prénom Nom, contexte</cite></div>`;
+  if (type==='deux-colonnes') return `<div class="section-label">Deux colonnes</div><div class="two-col"><div class="body-text editable" contenteditable="true" data-placeholder="Colonne gauche…"><p>Colonne gauche.</p></div><div class="body-text editable" contenteditable="true" data-placeholder="Colonne droite…"><p>Colonne droite.</p></div></div>`;
+  return '';
+}
+
+// ADD SLIDE
+function addSlide(type) {
+  menuOpen = false; document.getElementById('addMenu').classList.remove('open');
+  slideCount++; mediaCount++;
+  const id = 'slide-new-' + slideCount;
+  const mid = 'media-' + mediaCount;
+  const revClass = nextRevealClass();
+  const storyBody = document.getElementById('storyBody');
+  const credits = storyBody.querySelector('.credits');
+  const slide = document.createElement('div');
+  slide.className = `slide ${revClass}`; slide.id = id;
+  slide.innerHTML = buildSlideHTML(type, mid);
+  storyBody.insertBefore(slide, credits);
+  addDeleteButton(slide);
+  revealObserver.observe(slide);
+  setTimeout(() => slide.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
+}
+
+// DELETE + TRASH
+function addDeleteButton(slide) {
+  if (slide.querySelector('.slide-delete')) return;
+  const btn = document.createElement('button');
+  btn.className = 'slide-delete';
+  btn.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg> Supprimer`;
+  btn.addEventListener('click', () => deleteSlide(slide, btn));
+  slide.appendChild(btn);
+}
+
+function deleteSlide(slide, btn) {
+  if (!btn.classList.contains('confirming')) {
+    btn.classList.add('confirming');
+    btn.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg> Confirmer ?`;
+    setTimeout(() => { if (btn.classList.contains('confirming')) { btn.classList.remove('confirming'); btn.innerHTML = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg> Supprimer`; } }, 3000);
+    return;
+  }
+  const label = slide.querySelector('.section-label')?.textContent?.trim() || 'Bloc';
+  const preview = slide.querySelector('.editable')?.textContent?.trim()?.slice(0,60) || '(sans texte)';
+  trashBin.unshift({ label, preview, html: slide.outerHTML, next: slide.nextSibling, parent: slide.parentNode });
+  updateTrashUI();
+  slide.classList.add('removing');
+  slide.style.maxHeight = slide.offsetHeight + 'px';
+  requestAnimationFrame(() => slide.classList.add('gone'));
+  slide.addEventListener('transitionend', () => slide.remove(), { once: true });
+}
+
+function updateTrashUI() {
+  const n = trashBin.length;
+  const c = document.getElementById('trashCount');
+  c.textContent = n; c.classList.toggle('show', n > 0);
+  const list = document.getElementById('trashList');
+  if (!n) { list.innerHTML = '<div class="trash-empty">Aucun bloc supprimé</div>'; return; }
+  list.innerHTML = trashBin.map((item,i) => `<div class="trash-item"><div><div class="trash-item-label">${item.label}</div><div class="trash-item-preview">${item.preview}</div></div><button class="trash-restore" onclick="restoreSlide(${i})">Restaurer</button></div>`).join('');
+}
+
+function restoreSlide(i) {
+  const item = trashBin[i]; if (!item) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = item.html;
+  const slide = tmp.firstElementChild;
+  slide.classList.remove('removing','gone');
+  if (item.next?.parentNode === item.parent) item.parent.insertBefore(slide, item.next);
+  else document.getElementById('storyBody').insertBefore(slide, document.querySelector('.credits'));
+  addDeleteButton(slide); revealObserver.observe(slide);
+  slide.scrollIntoView({ behavior:'smooth', block:'start' });
+  trashBin.splice(i, 1); updateTrashUI();
+}
+
+let trashOpen = false;
+function toggleTrash() { trashOpen = !trashOpen; document.getElementById('trashPanel').classList.toggle('open', trashOpen); }
+
+// IMPORT
+function openImport() { menuOpen=false; document.getElementById('addMenu').classList.remove('open'); document.getElementById('importPanel').classList.add('open'); }
+function closeImport() { document.getElementById('importPanel').classList.remove('open'); }
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function runImport() {
+  const raw = document.getElementById('importTextarea').value.trim();
+  if (!raw) return;
+  const storyBody = document.getElementById('storyBody');
+  const credits = storyBody.querySelector('.credits');
+  raw.split('\n').forEach(line => {
+    const ci = line.indexOf(':'); if (ci===-1) return;
+    const tag = line.slice(0,ci).trim().toLowerCase();
+    const content = line.slice(ci+1).trim();
+    if (!tag) return;
+    if (tag==='titre') { const el=document.querySelector('.hero-title'); if(el) el.textContent=content; return; }
+    if (tag==='sous-titre') { const el=document.querySelector('.hero-subtitle'); if(el) el.textContent=content; return; }
+    slideCount++; mediaCount++;
+    const mid = 'media-' + mediaCount;
+    const slide = document.createElement('div');
+    slide.className = `slide ${nextRevealClass()}`; slide.id = 'slide-import-' + slideCount;
+    if (tag==='intertitre') slide.innerHTML = `<div class="section-label">Intertitre</div><div class="intertitre editable" contenteditable="true">${escHtml(content)}</div>`;
+    else if (tag==='texte') slide.innerHTML = `<div class="section-label">Texte</div><div class="body-text editable" contenteditable="true"><p>${escHtml(content)}</p></div>`;
+    else if (tag==='citation') { const p=content.split('|'); slide.innerHTML = `<div class="section-label">Citation</div><div class="pull-quote"><blockquote class="editable" contenteditable="true">${escHtml(p[0]?.trim()||content)}</blockquote><cite class="editable" contenteditable="true">— ${escHtml(p[1]?.trim()||'')}</cite></div>`; }
+    else if (['photo','video','audio','photo-audio','grille-photos'].includes(tag)) {
+      slide.innerHTML = buildSlideHTML(tag==='grille-photos'?'grille-photos':tag, mid);
+      if (tag==='audio' && content) { const t=slide.querySelector('.audio-title'); if(t) t.textContent=content; }
+    } else return;
+    storyBody.insertBefore(slide, credits);
+    addDeleteButton(slide); revealObserver.observe(slide);
+  });
+  closeImport(); document.getElementById('importTextarea').value='';
+  const first = storyBody.querySelector('[id^="slide-import-"]');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior:'smooth' }), 100);
+}
+
+// INIT
+document.querySelectorAll('.slide').forEach(addDeleteButton);
+
+let hintShown = false;
+document.querySelectorAll('[contenteditable]').forEach(el => {
+  el.addEventListener('focus', () => {
+    if (hintShown) return; hintShown = true;
+    const h = document.getElementById('editHint'); h.classList.add('show');
+    setTimeout(() => h.classList.remove('show'), 2800);
+  });
+});
+</script>
+</body>
+</html>
